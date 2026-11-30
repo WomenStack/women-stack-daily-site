@@ -176,6 +176,40 @@
         height: 18px;
         display: block;
       }
+      .skill-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid var(--border);
+        background: var(--paper);
+        color: var(--accent);
+        border-radius: 10px;
+        flex: 0 0 auto;
+        min-height: 34px;
+        padding: 8px 12px;
+        font:
+          700 11px/1 "Avenir Next",
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          transform 0.16s ease,
+          border-color 0.16s ease,
+          background 0.16s ease;
+      }
+      .skill-button:hover {
+        transform: translateY(-1px);
+        border-color: rgba(194, 65, 12, 0.28);
+        background: var(--accent-soft);
+      }
+      .skill-button svg {
+        width: 14px;
+        height: 14px;
+        display: block;
+      }
       .panel-note {
         margin: 0 0 16px;
         color: var(--muted);
@@ -276,6 +310,25 @@
             ></path>
           </svg>
         </a>
+        <button
+          class="skill-button"
+          type="button"
+          data-skill-install
+          title="Install the WomenStack Daily skill in your agent"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"></path>
+          </svg>
+          <span class="skill-label">Skill</span>
+        </button>
       </div>
       <section class="shero">
         <div class="eyebrow">Women Stack Daily</div>
@@ -411,6 +464,34 @@
           applyLanguage(button.dataset.langButton),
         );
       });
+
+      const skillButton = document.querySelector("[data-skill-install]");
+      const skillCommand =
+        "create or update a skill from https://womenstack.github.io/women-stack-daily-site/skill-install.json";
+      if (skillButton) {
+        skillButton.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(skillCommand);
+          } catch (_error) {
+            const area = document.createElement("textarea");
+            area.value = skillCommand;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+          }
+          const label = skillButton.querySelector(".skill-label");
+          if (label) {
+            const done =
+              document.documentElement.lang === "en" ? "Copied!" : "已复制！";
+            const old = label.textContent;
+            label.textContent = done;
+            setTimeout(() => {
+              label.textContent = old;
+            }, 2000);
+          }
+        });
+      }
     </script>
   </body>
 </html>
