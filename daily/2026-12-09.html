@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Women Stack Daily</title>
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --paper: #fffdf9;
+      --border: #eadfd2;
+      --title: #1f2937;
+      --text: #374151;
+      --muted: #6b7280;
+      --accent: #c2410c;
+      --accent-soft: #fff1e8;
+      --rule: #ddd6ce;
+      --tag-bg: #fff4ec;
+      --tag-border: #efc3a7;
+      --sticky-top: 0px;
+      --sticky-z: 20;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Georgia", "Noto Serif SC", "Songti SC", serif;
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: #d8a98b rgba(194, 65, 12, 0.08);
+    }
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: linear-gradient(180deg, rgba(194, 65, 12, 0.05), rgba(234, 223, 210, 0.65));
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #d9a17f, #c2410c);
+      border-radius: 999px;
+      border: 3px solid rgba(255, 253, 249, 0.95);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #cf865f, #9a3412);
+    }
+    .page {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 20px 48px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .topbar-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--accent);
+      border-radius: 10px;
+      font: 700 11px/1 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .topbar-home-link:hover {
+      transform: translateY(-1px);
+      border-color: rgba(194, 65, 12, 0.28);
+      background: var(--accent-soft);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .topbar-icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--accent);
+      border-radius: 10px;
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 8px 12px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .topbar-icon-link:hover {
+      transform: translateY(-1px);
+      border-color: rgba(194, 65, 12, 0.28);
+      background: var(--accent-soft);
+    }
+    .topbar-icon-link svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+    .skill-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--accent);
+      border-radius: 10px;
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 8px 12px;
+      font: 700 11px/1 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .skill-button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(194, 65, 12, 0.28);
+      background: var(--accent-soft);
+    }
+    .skill-button svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+    .hero {
+      padding: 12px 0 16px;
+      margin-bottom: 12px;
+    }
+    .page.is-embedded .topbar {
+      display: none;
+    }
+    .page.is-embedded .language-switch {
+      display: none !important;
+    }
+    .page.is-embedded .hero-title,
+    .page.is-embedded .eyebrow {
+      display: none;
+    }
+    .page.is-embedded .subtitle,
+    .page.is-embedded .meta-date {
+      display: none;
+    }
+    .page.is-embedded .hero {
+      padding: 0;
+      margin-bottom: 4px;
+    }
+    .eyebrow {
+      font: 700 11px/1.2 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 7vw, 38px);
+      line-height: 1.02;
+      color: var(--title);
+    }
+    .subtitle {
+      margin-top: 8px;
+      font: 500 12px/1.6 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--muted);
+    }
+    .language-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      border-radius: 10px;
+    }
+    .lang-toggle {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 700 11px/1 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      padding: 8px 12px;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 8px;
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .lang-toggle:hover {
+      transform: translateY(-1px);
+      background: rgba(194, 65, 12, 0.06);
+    }
+    .lang-toggle.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .meta-date {
+      margin-top: 12px;
+      font: 600 12px/1.2 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--title);
+    }
+    .section-nav {
+      position: sticky;
+      top: var(--sticky-top);
+      z-index: var(--sticky-z);
+      margin: 16px 0 0;
+      padding: 10px 0 12px;
+      background: linear-gradient(180deg, rgba(248, 245, 239, 0.96), rgba(248, 245, 239, 0.92));
+      border-bottom: 1px solid rgba(221, 214, 206, 0.68);
+    }
+    .page.is-embedded .section-nav {
+      margin-top: 0;
+      padding-top: 6px;
+      padding-bottom: 10px;
+    }
+    .section-nav-inner {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .section-nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+    .counts {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      min-width: max-content;
+      margin: 0;
+      padding-bottom: 2px;
+    }
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 253, 249, 0.7);
+      font: 600 11px/1.2 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--muted);
+      border-radius: 999px;
+    }
+    .count-pill:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--tag-border);
+    }
+    .lang-inline,
+    .lang-block {
+      display: none !important;
+    }
+    .page[data-language="zh"] [data-lang="en"] {
+      display: none !important;
+    }
+    .page[data-language="en"] [data-lang="zh"] {
+      display: none !important;
+    }
+    .page[data-language="zh"] .lang-inline[data-lang="zh"] {
+      display: inline !important;
+    }
+    .page[data-language="en"] .lang-inline[data-lang="en"] {
+      display: inline !important;
+    }
+    .page[data-language="zh"] .lang-block[data-lang="zh"] {
+      display: block !important;
+    }
+    .page[data-language="en"] .lang-block[data-lang="en"] {
+      display: block !important;
+    }
+    .page[data-language="zh"] .reader-item[data-has-zh="false"],
+    .page[data-language="en"] .reader-item[data-has-en="false"] {
+      display: none;
+    }
+    .reader-section {
+      scroll-margin-top: calc(var(--sticky-top) + 84px);
+    }
+    .section-items {
+      display: grid;
+      gap: 0;
+    }
+    .section-title {
+      margin: 32px 0 20px;
+      padding-bottom: 0;
+      font: 700 18px/1.25 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--title);
+    }
+    .reader-item {
+      max-width: 720px;
+      padding: 0 0 24px;
+      border-bottom: 1px solid rgba(221, 214, 206, 0.92);
+      background: transparent;
+      transition: border-color 160ms ease;
+    }
+    .reader-item + .reader-item {
+      padding-top: 24px;
+    }
+    .reader-item:hover {
+      border-color: rgba(194, 65, 12, 0.18);
+    }
+    .ai-builder-digest {
+      display: grid;
+      gap: 28px;
+    }
+    .ai-builder-group {
+      display: grid;
+      gap: 10px;
+    }
+    .ai-builder-group-title {
+      margin: 0;
+      font: 800 16px/1.25 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .ai-builder-items {
+      display: grid;
+      gap: 16px;
+    }
+    .ai-builder-item {
+      max-width: 780px;
+      padding: 0 0 16px;
+    }
+    .ai-builder-item .item-title {
+      margin-bottom: 8px;
+      font-size: 18px;
+      line-height: 1.42;
+    }
+    .ai-builder-item .summary {
+      margin-bottom: 10px;
+      font-size: 15px;
+      line-height: 1.72;
+    }
+    .ai-builder-item .source-date {
+      margin-bottom: 0;
+      font-size: 11px;
+    }
+    .item-title {
+      margin: 0 0 12px;
+      font: 700 20px/1.38 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: -0.01em;
+      color: var(--title);
+    }
+    .badge-new {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+      font: 800 10px/1.4 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0.08em;
+      vertical-align: 2px;
+    }
+    .title-link {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: none;
+    }
+    .title-link:hover {
+      color: var(--accent);
+    }
+    .summary {
+      margin: 0 0 16px;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC", serif;
+      font-size: 16px;
+      line-height: 1.78;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--text);
+    }
+    .source-date {
+      margin: 0 0 12px;
+      font: 500 12px/1.6 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--muted);
+    }
+    .meta-lines {
+      display: grid;
+      gap: 6px;
+      margin: 0 0 12px;
+      padding: 12px 0 0;
+      border-top: 1px solid rgba(221, 214, 206, 0.78);
+      background: transparent;
+    }
+    .meta-line {
+      font: 500 12px/1.6 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--muted);
+    }
+    .github-meta {
+      display: grid;
+      gap: 8px;
+      margin: 0 0 12px;
+    }
+    .github-meta .tags {
+      margin: 0;
+    }
+    .github-stats {
+      display: flex !important;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      align-items: center;
+    }
+    .github-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font: 600 12px/1.3 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .github-stat-icon {
+      color: #9a3412;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .github-stat-text {
+      color: inherit;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 0;
+    }
+    .tag {
+      display: inline-flex;
+      padding: 3px 7px;
+      border: 1px solid var(--tag-border);
+      background: var(--tag-bg);
+      color: var(--accent);
+      font: 600 11px/1.2 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      border-radius: 4px;
+    }
+    .reader-link {
+      font: 500 12px/1.45 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--muted);
+      word-break: break-word;
+    }
+    a {
+      color: #c2410c;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(194, 65, 12, 0.15);
+    }
+    code {
+      font-family: "SFMono-Regular", "Menlo", monospace;
+      font-size: 0.88em;
+      padding: 0.04em 0.22em;
+      border-radius: 3px;
+      background: rgba(124, 45, 18, 0.06);
+    }
+    @media (max-width: 767px) {
+      .page {
+        max-width: none;
+        padding: 14px 14px 36px;
+      }
+      .section-nav {
+        margin-top: 12px;
+        padding: 8px 0 10px;
+      }
+      .page.is-embedded .section-nav {
+        margin-top: 0;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+      .section-title {
+        margin: 28px 0 16px;
+      }
+      .reader-item {
+        padding-bottom: 20px;
+        max-width: none;
+      }
+      .reader-item + .reader-item {
+        padding-top: 20px;
+      }
+      .item-title {
+        font-size: 18px;
+      }
+      .summary {
+        font-size: 15px;
+        line-height: 1.72;
+      }
+      .ai-builder-digest {
+        gap: 22px;
+      }
+    }
+    @media (min-width: 768px) {
+      .page {
+        padding: 20px 28px 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" data-language="zh">
+    <div class="topbar">
+      <a class="topbar-home-link" href="https://womenstack.github.io/women-stack-daily-site/">
+        <span class="lang-inline" data-lang="zh">返回首页</span>
+        <span class="lang-inline" data-lang="en">Back Home</span>
+      </a>
+      <div class="topbar-actions">
+        <div class="language-switch" aria-label="Language switcher">
+          <button class="lang-toggle is-active" type="button" data-target-lang="zh">中文</button>
+          <button class="lang-toggle" type="button" data-target-lang="en">EN</button>
+        </div>
+        <button class="skill-button" type="button" data-skill-install title="Install the WomenStack Daily skill in your agent">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"></path>
+          </svg>
+          <span class="skill-label">Skill</span>
+        </button>
+        <a
+          class="topbar-icon-link"
+          href="https://github.com/WomenStack"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Women Stack GitHub"
+          title="Women Stack GitHub"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58l-.02-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.73.08-.72.08-.72 1.2.09 1.84 1.23 1.84 1.23 1.08 1.83 2.82 1.3 3.5.99.11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.3 11.3 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.13 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.8 5.61-5.48 5.91.43.37.82 1.11.82 2.24l-.02 3.32c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <section class="hero">
+      <div class="eyebrow">Women Stack Daily</div>
+      <h1 class="hero-title">Women Stack Daily</h1>
+      <div class="subtitle">
+        <span class="lang-inline" data-lang="zh">面向科技从业者的每日技术与行业快报。</span>
+        <span class="lang-inline" data-lang="en">A daily briefing on technology and industry updates.</span>
+      </div>
+      <div class="meta-date">2026-12-09</div>
+    </section>
+    <div class="section-nav" aria-label="Section navigation">
+      <div class="section-nav-inner">
+        <div class="counts"><a class="count-pill" href="#official-updates"><span class="lang-inline" data-lang="zh">官方更新</span><span class="lang-inline" data-lang="en">Official Updates</span></a><a class="count-pill" href="#ai-builders"><span class="lang-inline" data-lang="zh">AI 建造者</span><span class="lang-inline" data-lang="en">AI Builders</span></a><a class="count-pill" href="#tech-news"><span class="lang-inline" data-lang="zh">科技新闻</span><span class="lang-inline" data-lang="en">Tech News</span></a><a class="count-pill" href="#technical-reads"><span class="lang-inline" data-lang="zh">技术阅读</span><span class="lang-inline" data-lang="en">Technical Reads</span></a><a class="count-pill" href="#community-signals"><span class="lang-inline" data-lang="zh">社区信号</span><span class="lang-inline" data-lang="en">Community Signals</span></a><a class="count-pill" href="#github-trending"><span class="lang-inline" data-lang="zh">GitHub 热榜</span><span class="lang-inline" data-lang="en">GitHub Trending</span></a></div>
+      </div>
+    </div>
+    <section class="reader-section" id="official-updates"><h2 class="section-title lang-block" data-lang="zh">官方更新 (12)</h2><h2 class="section-title lang-block" data-lang="en">Official Updates (12)</h2><div class="section-items"><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noreferrer">Google 发布图像模型 Nano Banana 3</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noreferrer">Google introduces Nano Banana 3 image model</a></h3><p class="summary lang-block" data-lang="zh">Google 称 Nano Banana 3 是其迄今最好、最精准的图像模型：点一下、涂一笔或说一句话就能圈出某个物体单独编辑，其余画面不动；还能把一张平面图拆成背景、物体、文字三层，支持透明背景、按色号精准换色和字体控制。已在 Gemini 应用、搜索、Gemini Notebook 与 Flow 陆续上线，原生输出 1K/2K、可放大到 8K，每张图都带 SynthID 水印与 C2PA 内容凭证。</p><p class="summary lang-block" data-lang="en">Google calls Nano Banana 3 its best and most precise image model: tap, doodle or prompt to isolate an object and edit it while the rest stays intact, split a flat image into background, object and text layers, transparent backgrounds, exact hex-code recolouring and font control. It is rolling out in the Gemini app, Search, Gemini Notebook and Flow, with native 1K/2K output upscalable to 8K and SynthID plus C2PA credentials on every image.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Google DeepMind · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: Google DeepMind · Published: 2026-12-08</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://research.meta.ai/blog/muse-ember-1-1" target="_blank" rel="noreferrer">Meta Muse Ember 1.1：更聪明，每项任务成本约减半</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://research.meta.ai/blog/muse-ember-1-1" target="_blank" rel="noreferrer">Meta Muse Ember 1.1: smarter at about half the cost per task</a></h3><p class="summary lang-block" data-lang="zh">Meta 称 Ember 1.1 在智能体、编程与多模态上全面变强，每项任务成本约为此前一半，Terminal-Bench 4.1-AA 从 41.9 升到 54.0。输入输出价格降三成，至每百万 token 0.07/0.35 美元，缓存读取降一半；12 月 15 日前在 Muse Code 与 Meta Model API 免费。</p><p class="summary lang-block" data-lang="en">Meta says Ember 1.1 improves across agents, coding and multimodal work at about half the cost per task, with Terminal-Bench 4.1-AA rising from 41.9 to 54.0. Input and output prices fall 30% to $0.07/$0.35 per million tokens and cached reads fall 50%; it is free through December 15 on Muse Code and the Meta Model API.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Meta AI Research · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: Meta AI Research · Published: 2026-12-08</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://finance.sina.com.cn/jjxw/2026-12-08/doc-inkcmecm3057130.shtml" target="_blank" rel="noreferrer">阿里 HappyWan 一次直出 45 秒视频</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://finance.sina.com.cn/jjxw/2026-12-08/doc-inkcmecm3057130.shtml" target="_blank" rel="noreferrer">Alibaba HappyWan generates 45 seconds of video in one pass</a></h3><p class="summary lang-block" data-lang="zh">HappyWan 由阿里 ATH 多模态生成实验室在 Wan 与 HappyHorse 基础上打造，号称全球首个可一次性生成 45 秒视频的模型，支持最多 70 组全模态参考（50 张图片、10 个视频、10 个音频），带对白、背景音乐与音效。支持时间戳精准编辑，覆盖数十种语言与方言；发布当天字节跳动的即梦与剪映就同步接入了。</p><p class="summary lang-block" data-lang="en">HappyWan, built by Alibaba&#x27;s ATH multimodal lab on Wan and HappyHorse, is billed as the first model to generate 45 seconds of video in a single pass, guided by up to 70 multimodal references (50 images, 10 videos, 10 audio clips) with dialogue, music and sound effects. It supports timestamp-precise editing and dozens of languages and dialects; ByteDance&#x27;s Jimeng and CapCut integrated it on launch day.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：阿里巴巴（via 新浪财经） · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: Alibaba (via Sina Finance) · Published: 2026-12-08</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank" rel="noreferrer">GitHub Copilot Fusion 登顶编程智能体榜，成本只有三分之一</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank" rel="noreferrer">GitHub Copilot Fusion tops coding-agent index at one-third the cost</a></h3><p class="summary lang-block" data-lang="zh">由 Project HydraFusion 预览演进而来的 Copilot Fusion 已向所有 Copilot 套餐正式开放，按每一轮任务在不同模型间路由，分 Single、Cascade、Critique 三种打法。Fusion Max 在 Artificial Analysis 编程智能体指数 v2.1 拿下 60 分、每项任务 4.13 美元，对比 Claude Code 加 Opus 5.5（最高档）的 58 分、12.61 美元；Terminal-Bench 4.1 达 71.2%。</p><p class="summary lang-block" data-lang="en">Copilot Fusion, grown from the Project HydraFusion preview, is generally available on all Copilot plans and routes each turn across models via Single, Cascade or Critique workflows. Fusion Max scored 60 on Artificial Analysis&#x27;s Coding Agent Index v2.1 at $4.13 per task, versus 58 at $12.61 for Claude Code with Opus 5.5 (max), and reached 71.2% on Terminal-Bench 4.1.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：GitHub · 发布日期：2026-12-07</div><div class="lang-block" data-lang="en">Source: GitHub · Published: 2026-12-07</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://huggingface.co/inclusionAI/Ling-3.2-flash" target="_blank" rel="noreferrer">蚂蚁灵光 Ling-3.2-flash 以 MIT 许可开放权重</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://huggingface.co/inclusionAI/Ling-3.2-flash" target="_blank" rel="noreferrer">Ant Ling open-sources Ling-3.2-flash weights under MIT</a></h3><p class="summary lang-block" data-lang="zh">这款总参数 5600 亿、激活 250 亿的原生多模态混合专家模型，支持文本、图片、视频输入与 100 万 token 上下文，11 月先以 API 形式上线，如今权重可按 MIT 许可直接下载，首日即支持 vLLM 与 SGLang。模型卡称 DeepSWE 达 72.1%，高于前代的 59.7%；FP8 权重约 575 GB，需要多卡节点，工作站跑不动。</p><p class="summary lang-block" data-lang="en">The 560B-total, 25B-active native multimodal MoE — text, image and video input, 1M-token context — is now downloadable under MIT after a November API-only launch, with day-one vLLM and SGLang support. The model card reports 72.1% on DeepSWE, up from 59.7% for its predecessor; the FP8 weights total about 575 GB, so it needs a multi-GPU node, not a workstation.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：蚂蚁集团 inclusionAI · 发布日期：2026-12-07</div><div class="lang-block" data-lang="en">Source: Ant Group inclusionAI · Published: 2026-12-07</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://www.minimax.io/blog/mflashkv-open" target="_blank" rel="noreferrer">MiniMax 开源 MFlashKV：把 KV 缓存搬到固态硬盘，单位成本降 99.4%</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://www.minimax.io/blog/mflashkv-open" target="_blank" rel="noreferrer">MiniMax open-sources MFlashKV, KV cache on SSDs at 99.4% lower unit cost</a></h3><p class="summary lang-block" data-lang="zh">MFlashKV 让加速器直接读写远端 NVMe 固态硬盘上的 KV 缓存块，提前两层把要用的块取回来，模型计算不停。在 MiniMax M4 测试中，固态硬盘版缓存的每 token 输出时间与全显存基线打平（768 个并发会话时中位数 14.2 毫秒），而每 GB 成本是 1.25 美元对显存的 220 美元；MIT 开源代码还支持华为昇腾 950DT。</p><p class="summary lang-block" data-lang="en">MFlashKV lets accelerators read and write KV cache blocks directly on remote NVMe SSDs, fetching blocks two layers ahead while the model keeps computing. In MiniMax M4 tests the SSD-backed cache matched the all-HBM baseline on time per output token (14.2 ms median at 768 concurrent sessions), at $1.25 per GB versus $220 for HBM; the MIT code also supports Huawei Ascend 950DT.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：MiniMax · 发布日期：2026-12-07</div><div class="lang-block" data-lang="en">Source: MiniMax · Published: 2026-12-07</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://github.com/shengshu-ai/Vidu-S3" target="_blank" rel="noreferrer">生数科技放出 Vidu S3 实时 1080p 视频权重</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://github.com/shengshu-ai/Vidu-S3" target="_blank" rel="noreferrer">ShengShu releases Vidu S3 real-time 1080p video weights</a></h3><p class="summary lang-block" data-lang="zh">Vidu S3 的 Avatar 与 Editing 能在多张消费级显卡上实时流式输出 1080p 视频：Avatar 让角色对口型、做动作，你可以边播边指挥；Editing 按文字或参考图实时改造摄像头画面。Pro 骨干总参数分别为 1328 亿与 1250 亿，另有 192 亿与 128 亿的 Mini 版；权重与代码已按社区许可开放。</p><p class="summary lang-block" data-lang="en">Vidu S3 Avatar and Editing stream 1080p video in real time on multiple consumer GPUs: Avatar lip-syncs and moves a character you can direct mid-stream, Editing restyles a live camera feed from text or reference images. Pro backbones are 132.8B/125.0B total parameters with 19.2B/12.8B Mini versions; weights and code are out under a community licence.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：生数科技 · 发布日期：2026-12-07</div><div class="lang-block" data-lang="en">Source: ShengShu Technology · Published: 2026-12-07</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://www.prnewswire.com/news-releases/spirit-ai-launches-spirit-v1-8-to-make-every-hour-of-robot-training-data-count-302959854.html" target="_blank" rel="noreferrer">千寻智能开源具身基础模型 Spirit v1.8</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://www.prnewswire.com/news-releases/spirit-ai-launches-spirit-v1-8-to-make-every-hour-of-robot-training-data-count-302959854.html" target="_blank" rel="noreferrer">Spirit AI open-sources Spirit v1.8 embodied foundation model</a></h3><p class="summary lang-block" data-lang="zh">Spirit v1.8 面向 Moz1 与 Franka 机器人的权重已上 Hugging Face，代码在 GitHub。公司实验称，v1.8 只用 500 小时预训练数据，预测误差就低于 v1.5 用 5000 小时的水平——十分之一的数据、更好的效果，瞄准真实的家庭任务。</p><p class="summary lang-block" data-lang="en">Spirit v1.8 checkpoints for Moz1 and Franka robots are on Hugging Face with code on GitHub. In company experiments, v1.8 reached lower prediction error with 500 hours of pretraining data than v1.5 did with 5,000 hours — a tenth of the data for better results, aimed at real household tasks.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：千寻智能 Spirit AI · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: Spirit AI · Published: 2026-12-08</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://36kr.com/newsflashes/4103283688130056" target="_blank" rel="noreferrer">智元精灵 G2 机器人进驻南京芯片封测产线</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://36kr.com/newsflashes/4103283688130056" target="_blank" rel="noreferrer">AgiBot Jingling G2 robots join chip packaging line in Nanjing</a></h3><p class="summary lang-block" data-lang="zh">首批精灵 G2 人形机器人已在华天科技南京工厂的芯片封测产线并线作业，做料盘上料、空盘补给与已测料盘下料。整套方案包括机器人本体、AGV、智能调度系统与产线既有的 OneIT，不改动产线布局就接了进去；三方表示将继续推进多机台、多工位部署。</p><p class="summary lang-block" data-lang="en">The first batch of Jingling G2 humanoid robots is working in-line at Huatian Technology&#x27;s Nanjing chip packaging and testing plant, loading trays, replenishing empty trays and unloading tested ones. The setup — robots, AGVs, scheduling system and the plant&#x27;s existing OneIT — plugged in without changing the production line layout; the partners plan multi-machine, multi-station deployment.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：智元机器人（via 36氪） · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: AgiBot (via 36Kr) · Published: 2026-12-08</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/" target="_blank" rel="noreferrer">AMD 收购 Robotec.ai，押注物理 AI 仿真</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/" target="_blank" rel="noreferrer">AMD acquires Robotec.ai for physical AI simulation</a></h3><p class="summary lang-block" data-lang="zh">AMD 买下华沙的机器人与自动驾驶仿真公司 Robotec.ai，以扩充其在 AMD 硬件上的物理 AI 平台，交易金额未披露。两家自 2025 年 10 月起已有合作，包括在 AMD 硬件上调优仿真、共建一台自主仓储机器人。</p><p class="summary lang-block" data-lang="en">AMD bought Warsaw-based Robotec.ai, a robotics and autonomous-vehicle simulation company, to expand its physical AI platform on AMD hardware; terms were not disclosed. The two had collaborated since October 2025, including tuning simulations on AMD hardware and building an autonomous warehouse robot.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：AMD · 发布日期：2026-12-07</div><div class="lang-block" data-lang="en">Source: AMD · Published: 2026-12-07</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://www.businesswire.com/news/home/20261208308807/en/Niantic-Spatial-Introduces-Vega-Its-Foundation-Model-for-Physical-AI" target="_blank" rel="noreferrer">Niantic Spatial 发布物理 AI 基础模型 Vega</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://www.businesswire.com/news/home/20261208308807/en/Niantic-Spatial-Introduces-Vega-Its-Foundation-Model-for-Physical-AI" target="_blank" rel="noreferrer">Niantic Spatial introduces Vega foundation model for physical AI</a></h3><p class="summary lang-block" data-lang="zh">Vega 把照片、视频与传感器数据变成带真实尺度的三维重建与视觉定位地图，供机器人和机器使用，号称前馈流水线比 Niantic 此前的最佳方案快约 15 倍。目前以定制集成与早期访问形式提供，计划 2027 年 1 月正式开放，暂无公开权重与定价。</p><p class="summary lang-block" data-lang="en">Vega turns photos, video and sensor data into metric-scale 3D reconstructions and visual-positioning maps for robots and machines, claiming a feed-forward pipeline about 15x faster than Niantic&#x27;s previous state of the art. It is available through custom integrations and early access, with general availability planned for January 2027 and no public weights or pricing.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Niantic Spatial · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: Niantic Spatial · Published: 2026-12-08</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36" target="_blank" rel="noreferrer">Red Hat AI 3.6 把自主智能体纳入企业管控</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36" target="_blank" rel="noreferrer">Red Hat AI 3.6 puts autonomous agents under enterprise control</a></h3><p class="summary lang-block" data-lang="zh">Red Hat AI 3.6 新增 OpenShell 隔离智能体执行（技术预览）、MCP Gateway 正式版，以及多集群 Models-as-a-Service，用于可治理的多租户 AI 服务。批处理推理与预填充-解码分离通过 llm-d 正式可用，智能推理调度扩展到 Amazon EKS。</p><p class="summary lang-block" data-lang="en">Red Hat AI 3.6 adds OpenShell isolated agent execution in technology preview, MCP Gateway general availability, and multi-cluster Models-as-a-Service for governed multi-tenant AI. Batch inference and prefill-decode disaggregation reach general availability through llm-d, with intelligent inference scheduling extended to Amazon EKS.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Red Hat · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: Red Hat · Published: 2026-12-08</div></div></article></div></section><section class="reader-section" id="ai-builders"><h2 class="section-title lang-block" data-lang="zh">AI 建造者 (7)</h2><h2 class="section-title lang-block" data-lang="en">AI Builders (7)</h2><div class="ai-builder-digest"><div class="ai-builder-group"><h3 class="ai-builder-group-title lang-block" data-lang="zh">X / Twitter</h3><h3 class="ai-builder-group-title lang-block" data-lang="en">X / Twitter</h3><div class="ai-builder-items"><article class="reader-item ai-builder-item"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://x.com/rauchg/status/2129983256737259716" target="_blank" rel="noreferrer">Guillermo Rauch (@rauchg)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://x.com/rauchg/status/2129983256737259716" target="_blank" rel="noreferrer">Guillermo Rauch (@rauchg)</a></h3><p class="summary lang-block" data-lang="zh">「现在每过 3 个月，Vercel 新增的部署量就超过它头 10 年的总和。」互动：1,078 个赞、34 次转发、130 条回复。</p><p class="summary lang-block" data-lang="en">&quot;Every 3 months, Vercel is adding more deployments than the first 10 years of its existence combined.&quot; Engagement: 1,078 likes, 34 reposts, 130 replies.</p><div class="source-date ai-builder-source"><div class="lang-block" data-lang="zh">Follow Builders / X · 2026-12-07</div><div class="lang-block" data-lang="en">Follow Builders / X · 2026-12-07</div></div></article><article class="reader-item ai-builder-item"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://x.com/GoogleLabs/status/2129999575306187070" target="_blank" rel="noreferrer">Google Labs (@GoogleLabs)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://x.com/GoogleLabs/status/2129999575306187070" target="_blank" rel="noreferrer">Google Labs (@GoogleLabs)</a></h3><p class="summary lang-block" data-lang="zh">Pomelli 现在能把小商家的相册变成宣传视频，新增三种格式：多场景宣传片、精彩集锦与实拍产品演示。互动：811 个赞、61 次转发、28 条回复。</p><p class="summary lang-block" data-lang="en">Pomelli now turns a small business&#x27;s camera roll into promotional videos, adding three formats: multi-scene promo videos, highlight reels and hands-on product demos. Engagement: 811 likes, 61 reposts, 28 replies.</p><div class="source-date ai-builder-source"><div class="lang-block" data-lang="zh">Follow Builders / X · 2026-12-07</div><div class="lang-block" data-lang="en">Follow Builders / X · 2026-12-07</div></div></article><article class="reader-item ai-builder-item"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://x.com/garrytan/status/2129937329930518559" target="_blank" rel="noreferrer">Garry Tan (@garrytan)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://x.com/garrytan/status/2129937329930518559" target="_blank" rel="noreferrer">Garry Tan (@garrytan)</a></h3><p class="summary lang-block" data-lang="zh">「AI 的好处已经实实在在落到现实里了，医疗领域正在发生。这还只是个开头。」互动：425 个赞、29 次转发、69 条回复。</p><p class="summary lang-block" data-lang="en">&quot;AI has real world benefits and we are seeing it in healthcare now. Just scratching the surface.&quot; Engagement: 425 likes, 29 reposts, 69 replies.</p><div class="source-date ai-builder-source"><div class="lang-block" data-lang="zh">Follow Builders / X · 2026-12-07</div><div class="lang-block" data-lang="en">Follow Builders / X · 2026-12-07</div></div></article><article class="reader-item ai-builder-item"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://x.com/ryolu_/status/2129929845006303729" target="_blank" rel="noreferrer">Ryo Lu (@ryolu_)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://x.com/ryolu_/status/2129929845006303729" target="_blank" rel="noreferrer">Ryo Lu (@ryolu_)</a></h3><p class="summary lang-block" data-lang="zh">他在一档台湾播客里讲了自己的人生故事——一顿与 Ivan Zhao 的火锅、一个 Grok 机器人如何把他带到台北——以及我们眼下面临的选择：用软件取代人，还是开启一场新的文艺复兴。互动：364 个赞、19 次转发、26 条回复。</p><p class="summary lang-block" data-lang="en">On a Taiwanese podcast he shared his life story — how hot pot with Ivan Zhao and a Grok bot led him to Taipei — and a choice we face now: use software to replace humans, or unlock a new renaissance. Engagement: 364 likes, 19 reposts, 26 replies.</p><div class="source-date ai-builder-source"><div class="lang-block" data-lang="zh">Follow Builders / X · 2026-12-07</div><div class="lang-block" data-lang="en">Follow Builders / X · 2026-12-07</div></div></article><article class="reader-item ai-builder-item"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://x.com/amasad/status/2129955003079250084" target="_blank" rel="noreferrer">Amjad Masad (@amasad)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://x.com/amasad/status/2129955003079250084" target="_blank" rel="noreferrer">Amjad Masad (@amasad)</a></h3><p class="summary lang-block" data-lang="zh">1956 年 AI 作为一门学科诞生，它的第一项重大应用就是自动定理证明器；罗素很喜欢它，预言演绎逻辑里的一切都能由机器完成。「只花了 70 年。」互动：334 个赞、39 次转发、59 条回复。</p><p class="summary lang-block" data-lang="en">In 1956, the year AI was established as a field, its first major application was an automated theorem prover; Bertrand Russell loved it and predicted everything in deductive logic could be done by a machine. &quot;It only took 70 years.&quot; Engagement: 334 likes, 39 reposts, 59 replies.</p><div class="source-date ai-builder-source"><div class="lang-block" data-lang="zh">Follow Builders / X · 2026-12-07</div><div class="lang-block" data-lang="en">Follow Builders / X · 2026-12-07</div></div></article><article class="reader-item ai-builder-item"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://x.com/levie/status/2130181274728046692" target="_blank" rel="noreferrer">Aaron Levie (@levie)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://x.com/levie/status/2130181274728046692" target="_blank" rel="noreferrer">Aaron Levie (@levie)</a></h3><p class="summary lang-block" data-lang="zh">对智能体来说，上下文就是一切：人需要拿到对的数据才能干活，智能体需要得多出百倍，于是知识管理——企业 IT 历史上最吃力不讨好的活——可能变成最重要的一类工作，信息质量的好坏会同时放大收益与灾难。互动：61 个赞、8 次转发、20 条回复。</p><p class="summary lang-block" data-lang="en">Context is everything for agents: if people need the right data to be productive, agents need it 100x more, so knowledge management — history&#x27;s most thankless enterprise work — may become one of its most important categories, with leverage and disaster both scaling on information quality. Engagement: 61 likes, 8 reposts, 20 replies.</p><div class="source-date ai-builder-source"><div class="lang-block" data-lang="zh">Follow Builders / X · 2026-12-08</div><div class="lang-block" data-lang="en">Follow Builders / X · 2026-12-08</div></div></article><article class="reader-item ai-builder-item"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://x.com/nikunj/status/2130134221817802837" target="_blank" rel="noreferrer">Nikunj Kothari (@nikunj)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://x.com/nikunj/status/2130134221817802837" target="_blank" rel="noreferrer">Nikunj Kothari (@nikunj)</a></h3><p class="summary lang-block" data-lang="zh">《AI 里有两匹狼》(Inside AI, there are two wolves)：花了五到十年打磨一门手艺的人，眼看编程与数学难题被 AI 攻下，感到无力；另一些人——一位外科医生、朋友的奶奶——却突然被解放出来，开始动手做东西。他认为未来是我们「加上」AI，真正的门槛只剩野心。互动：38 个赞、3 次转发、9 条回复。</p><p class="summary lang-block" data-lang="en">&quot;Inside AI, there are two wolves&quot;: people who spent five to ten years honing a craft feel powerless as coding and math results fall to AI, while others — a surgeon, a friend&#x27;s grandma — are suddenly unshackled and building. The future, he argues, is us AND AI, with ambition as the barrier. Engagement: 38 likes, 3 reposts, 9 replies.</p><div class="source-date ai-builder-source"><div class="lang-block" data-lang="zh">Follow Builders / X · 2026-12-08</div><div class="lang-block" data-lang="en">Follow Builders / X · 2026-12-08</div></div></article></div></div></div></section><section class="reader-section" id="tech-news"><h2 class="section-title lang-block" data-lang="zh">科技新闻 (8)</h2><h2 class="section-title lang-block" data-lang="en">Tech News (8)</h2><div class="section-items"><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://www.reuters.com/technology/three-people-charged-with-conspiring-divert-nvidia-technology-china-justice-2026-12-08/" target="_blank" rel="noreferrer">三人被控合谋把英伟达技术转运到中国</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://www.reuters.com/technology/three-people-charged-with-conspiring-divert-nvidia-technology-china-justice-2026-12-08/" target="_blank" rel="noreferrer">Three charged with conspiring to divert Nvidia technology to China</a></h3><p class="summary lang-block" data-lang="zh">美国司法部指控三人合谋把装有英伟达技术的计算机服务器转运到中国，违反出口管制法；相关报道把指控与新加坡的 Megaspeed 联系起来。目前只是指控，尚无定论。</p><p class="summary lang-block" data-lang="en">The US Justice Department charged three people with conspiring to divert computer servers containing Nvidia technology to China in violation of export-control laws; related coverage links the allegation to Singapore&#x27;s Megaspeed. The charges are allegations, not findings.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Reuters · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: Reuters · Published: 2026-12-08</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://www.reuters.com/legal/government/five-us-state-leaders-want-delay-anthropics-index-entry-citing-spacex-volatility-2026-12-08/" target="_blank" rel="noreferrer">美国五州官员要求推迟 Anthropic 入指</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://www.reuters.com/legal/government/five-us-state-leaders-want-delay-anthropics-index-entry-citing-spacex-volatility-2026-12-08/" target="_blank" rel="noreferrer">Five US state leaders want Anthropic index entry delayed</a></h3><p class="summary lang-block" data-lang="zh">美国五个州的财政官员敦促纳斯达克与富时罗素推迟把 Anthropic 纳入主要指数，理由是 SpaceX 快速入指后交易波动剧烈。富时罗素计划 12 月 11 日收盘后纳入，纳斯达克计划 12 月 21 日开盘前纳入纳斯达克 100；Anthropic 于 11 月 19 日上市募资 813 亿美元，估值 1.5 万亿美元。</p><p class="summary lang-block" data-lang="en">Financial leaders from five US states urged Nasdaq and FTSE Russell to delay adding Anthropic to major indexes, citing volatile trading after SpaceX&#x27;s fast-tracked inclusion. FTSE Russell plans to add Anthropic after the December 11 close and Nasdaq before the December 21 open; Anthropic raised $81.3 billion in its November 19 IPO at a $1.5 trillion valuation.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Reuters · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: Reuters · Published: 2026-12-08</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://www.reuters.com/legal/government/microsoft-renew-call-us-cloud-providers-vet-ai-customers-flag-misuse-2026-12-08/" target="_blank" rel="noreferrer">微软再呼吁云厂商审查 AI 客户</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://www.reuters.com/legal/government/microsoft-renew-call-us-cloud-providers-vet-ai-customers-flag-misuse-2026-12-08/" target="_blank" rel="noreferrer">Microsoft renews call for cloud providers to vet AI customers</a></h3><p class="summary lang-block" data-lang="zh">微软总裁 Brad Smith 再次呼吁美国政府要求微软、亚马逊、Google 等主要云厂商审查 AI 客户、标记可疑活动，建立「了解你的客户」式强制要求。背景是华盛顿收紧芯片管制，同时担心中国企业仍能通过美国云租到 AI 算力。</p><p class="summary lang-block" data-lang="en">Microsoft President Brad Smith renewed his call for the US government to require major cloud providers — Microsoft, Amazon and Google — to vet AI customers and flag suspicious activity under a know-your-customer mandate, as Washington tightens chip controls and worries Chinese firms can still rent AI compute through US clouds.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Reuters · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: Reuters · Published: 2026-12-08</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://www.reuters.com/business/uk-pm-burnham-openais-altman-discuss-international-ai-safeguards-2026-12-08/" target="_blank" rel="noreferrer">英国首相与 Altman 谈 AI 安全的国际共识</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://www.reuters.com/business/uk-pm-burnham-openais-altman-discuss-international-ai-safeguards-2026-12-08/" target="_blank" rel="noreferrer">UK PM and Altman discuss international AI safeguards</a></h3><p class="summary lang-block" data-lang="zh">英国首相 Andy Burnham 周一与 OpenAI CEO Sam Altman 通话，讨论就 AI 安全达成国际共识、加强风险合作，其办公室周二公布了这一消息。OpenAI 称 Altman 重申：安全应决定 AI 发展的步调，人类必须始终掌控。</p><p class="summary lang-block" data-lang="en">British Prime Minister Andy Burnham spoke with OpenAI CEO Sam Altman on Monday about an international agreement on AI safeguards and closer cooperation on AI risks, his office said. OpenAI said Altman reiterated that safety should set the pace of AI development and humans must remain in control.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Reuters · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: Reuters · Published: 2026-12-08</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://www.reuters.com/legal/litigation/nobel-laureates-urge-ai-lab-employees-define-limits-ai-development-2026-12-08/" target="_blank" rel="noreferrer">诺贝尔奖得主敦促 AI 实验室员工划定发展红线</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://www.reuters.com/legal/litigation/nobel-laureates-urge-ai-lab-employees-define-limits-ai-development-2026-12-08/" target="_blank" rel="noreferrer">Nobel laureates urge AI lab staff to define development limits</a></h3><p class="summary lang-block" data-lang="zh">诺贝尔和平奖得主 Dmitry Muratov 与四个诺贝尔和平奖获奖反核团体的负责人敦促 AI 实验室员工书面划定：技术危险到什么程度就该停下，并呼吁若公司越线就发声或离开。公开信有 35 多位科学家、医生与和平领袖签署，包括 Stuart Russell。</p><p class="summary lang-block" data-lang="en">Nobel Peace Prize laureate Dmitry Muratov and leaders of four Nobel Peace Prize-winning anti-nuclear groups urged AI lab employees to define in writing when the technology becomes too dangerous to keep building, and to speak out or leave if firms cross those limits. More than 35 scientists, physicians and peace leaders signed, including Stuart Russell.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Reuters · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: Reuters · Published: 2026-12-08</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-8-2026/78844" target="_blank" rel="noreferrer">HashiCorp CI 被攻破：签名密钥或已暴露，未发现已发布版本被篡改</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-8-2026/78844" target="_blank" rel="noreferrer">HashiCorp CI breach: signing keys possibly exposed, no compromised releases found</a></h3><p class="summary lang-block" data-lang="zh">12 月 8 日更新的安全公告 HCSEC-2026-64 称，12 月 5 日发现其 CI 系统有恶意活动，构建、签名与分发凭据可能被未授权访问，正在调查；暂未发现已发布的社区版或企业版被篡改，Signore 签名密钥也未见被窃迹象。新版本发布已受限，用户应暂停自动升级并锁定依赖文件。</p><p class="summary lang-block" data-lang="en">Bulletin HCSEC-2026-64, updated December 8, says malicious activity in HashiCorp&#x27;s CI systems was identified December 5 and possible unauthorised access to build, signing and distribution credentials is under investigation; no evidence published releases were compromised, and the Signore signing key shows no sign of exfiltration. New releases are restricted and users should pause automated upgrades and pin lock files.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：HashiCorp · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: HashiCorp · Published: 2026-12-08</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://www.openwall.com/lists/oss-security/2026/12/07/3" target="_blank" rel="noreferrer">九年前的 Linux 漏洞让普通用户劫持 TCP 端口</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://www.openwall.com/lists/oss-security/2026/12/07/3" target="_blank" rel="noreferrer">Nine-year-old Linux flaw lets unprivileged users hijack TCP ports</a></h3><p class="summary lang-block" data-lang="zh">CVE-2026-143532（CVSS 7.8）：内核 4.11 引入的绑定缓存捷径会跳过冲突检查，任何无特权的本地用户都能接管另一个服务正在监听的 TCP 端口，接收它的新连接，而原服务照常运行、毫无察觉。修复已进入稳定版 6.1.194、6.6.164、6.12.121、6.18.67 与 7.3.8；升级内核是唯一彻底的办法。</p><p class="summary lang-block" data-lang="en">CVE-2026-143532 (CVSS 7.8): a bind-cache shortcut added in kernel 4.11 skips conflict checks, so any unprivileged local user can take over a TCP port another service listens on and receive its new connections while the victim keeps running unaware. Fixes are in stable 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8; updating is the only complete remedy.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：oss-security · 发布日期：2026-12-07</div><div class="lang-block" data-lang="en">Source: oss-security · Published: 2026-12-07</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://www.reuters.com/technology/meta-board-ends-bosworths-officer-status-retains-cto-2026-12-08/" target="_blank" rel="noreferrer">Meta 董事会取消 Bosworth 的高管身份，保留其 CTO 职位</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://www.reuters.com/technology/meta-board-ends-bosworths-officer-status-retains-cto-2026-12-08/" target="_blank" rel="noreferrer">Meta board ends Bosworth&#x27;s officer status, retains him as CTO</a></h3><p class="summary lang-block" data-lang="zh">Meta 董事会自 12 月 3 日起取消 Andrew Bosworth 的高管（officer）身份，但他继续担任首席技术官，公司在监管文件中披露。Bosworth 2006 年加入 Facebook，2022 年 1 月起任 CTO，还负责 Meta 的智能体转型加速部门。</p><p class="summary lang-block" data-lang="en">Meta&#x27;s board removed Andrew Bosworth&#x27;s officer designation effective December 3, but he continues as chief technology officer, the company said in a regulatory filing. Bosworth joined Facebook in 2006, has been CTO since January 2022, and also leads Meta&#x27;s Agent Transformation Accelerator.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Reuters · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: Reuters · Published: 2026-12-08</div></div></article></div></section><section class="reader-section" id="technical-reads"><h2 class="section-title lang-block" data-lang="zh">技术阅读 (5)</h2><h2 class="section-title lang-block" data-lang="en">Technical Reads (5)</h2><div class="section-items"><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://arxiv.org/abs/2612.08012" target="_blank" rel="noreferrer">《为学习型智能体而设的状态 token：训练之后再调价值观》(State Tokens for Learning Agents: Steering Values After Training)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://arxiv.org/abs/2612.08012" target="_blank" rel="noreferrer">State Tokens for Learning Agents: Steering Values After Training</a></h3><p class="summary lang-block" data-lang="zh">用特殊 token 编码模型与任务的关系——该弃答、该顾及他人、一个价值观旋钮——由构造好的监督信号固定含义，单个模型就能在推理时跟随旋钮（r=0.96），把有害输出从 77% 压到 2%–9%，无需重新训练，还能给出可对照真值核验的利害读数。（只读了摘要，未打开全文。）</p><p class="summary lang-block" data-lang="en">Special tokens encoding propositions about the model&#x27;s relation to the task — abstain, care, a value dial — fixed by constructed supervision, let one model track its dial at inference (r=0.96) and steer harm from 77% down to 2–9% without retraining, with a stake readout verifiable against ground truth. (Abstract read; full text not opened.)</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：arXiv · 发布日期：2026-12-08</div><div class="lang-block" data-lang="en">Source: arXiv · Published: 2026-12-08</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://arxiv.org/abs/2612.10965v1" target="_blank" rel="noreferrer">《解锁原生细粒度可控性，让推理更省 token》(Unlocking Native Fine-Grained Controllability for Token-Efficient Reasoning in LLMs and MLLMs)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://arxiv.org/abs/2612.10965v1" target="_blank" rel="noreferrer">Unlocking Native Fine-Grained Controllability for Token-Efficient Reasoning</a></h3><p class="summary lang-block" data-lang="zh">预先插入的推理终止边界会塑造后续推理；选择性地屏蔽对它的注意力，就能在不改参数的情况下细调推理强度。作者在 13 种模型配置、8 项基准上报告 token 最多减少 77.6%，准确率还略有提升。（只读了摘要，未打开全文。）</p><p class="summary lang-block" data-lang="en">A pre-inserted reasoning-termination boundary shapes subsequent reasoning; selectively masking attention to it adjusts reasoning effort with no parameter updates. Across 13 model configurations and 8 benchmarks the authors report up to 77.6% fewer tokens than native thinking, with small accuracy gains. (Abstract read; full text not opened.)</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：arXiv · 发布日期：2026-12-07</div><div class="lang-block" data-lang="en">Source: arXiv · Published: 2026-12-07</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="http://arxiv.org/abs/2612.09047v1" target="_blank" rel="noreferrer">《先定答案，再探索：链条走完 18% 答案已可解码》(Commit Then Explore: Early Answer Decodability and Reduced Late-Chain Causal Influence in Reasoning Models)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="http://arxiv.org/abs/2612.09047v1" target="_blank" rel="noreferrer">Commit Then Explore: answers decodable 18% into the chain</a></h3><p class="summary lang-block" data-lang="zh">推理模型很早就稳定了内部表示——DeepSeek-R1-7B 中位数在链条 10% 处，最终答案到 18% 就能解码出来——之后继续探索，对最终答案的影响却小得多；扰动早期特征改变答案的概率是扰动晚期特征的 2–3 倍。链条后半段的许多推理，可能只是定案后的探索，而非打磨。（只读了摘要，未打开全文。）</p><p class="summary lang-block" data-lang="en">Reasoning models stabilise internal representations early — median 10% into the chain in DeepSeek-R1-7B, the eventual answer decodable by 18% — then keep exploring with less causal influence on the final answer; disrupting early features changes answers 2–3x more often than late ones. Much late-chain reasoning may be post-commitment exploration, not refinement. (Abstract read; full text not opened.)</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：arXiv · 发布日期：2026-12-05</div><div class="lang-block" data-lang="en">Source: arXiv · Published: 2026-12-05</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://arxiv.org/abs/2612.06883v1" target="_blank" rel="noreferrer">《按需推理：面向生产环境的多智能体助手》(Reasoning on Demand for Production Multi-Agent Assistants)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://arxiv.org/abs/2612.06883v1" target="_blank" rel="noreferrer">Reasoning on Demand for Production Multi-Agent Assistants</a></h3><p class="summary lang-block" data-lang="zh">在一个已上线的广告多智能体助手里，先执行预先规划好的步骤，只在运行时出现异常或关键交接前才调用大模型，在 400 条真实查询上以低约四成的成本、一半的中位延迟达到了持续推理的质量，主要靠拦下那些已被新信息推翻的动作。（只读了摘要，未打开全文。）</p><p class="summary lang-block" data-lang="en">In a deployed advertising multi-agent assistant, executing an upfront plan and invoking an LLM only on runtime anomalies or before consequential hand-offs matched continuous reasoning&#x27;s quality at about 40% lower cost and half the median latency on 400 live queries, mainly by preventing actions no longer justified by retrieved context. (Abstract read; full text not opened.)</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：arXiv · 发布日期：2026-12-04</div><div class="lang-block" data-lang="en">Source: arXiv · Published: 2026-12-04</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://arxiv.org/abs/2612.07510v1" target="_blank" rel="noreferrer">《InterLat：可编辑的推理工作区，只重跑改动处》(InterLat: Editable and Composable Reasoning Workspaces with Dependency-Driven Local Re-execution)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://arxiv.org/abs/2612.07510v1" target="_blank" rel="noreferrer">InterLat: editable reasoning workspaces with local re-execution</a></h3><p class="summary lang-block" data-lang="zh">把推理表示成可编辑的节点级工作区并带依赖图，改一处只重跑它的下游节点，不必把压缩过的整条链重新生成；10,800 个编辑用例全部精确，私有编辑加速从 20 个分支时的 3.74 倍涨到 100 个分支时的 8.19 倍——不过其中的符号执行器是个预言机。（只读了摘要，未打开全文。）</p><p class="summary lang-block" data-lang="en">Representing reasoning as an editable node-level workspace with a dependency graph means an edit re-executes only the edited node&#x27;s descendants instead of regenerating a compressed trace, with exact edits across 10,800 cases and private-edit speedup growing from 3.74x at 20 branches to 8.19x at 100 — though the symbolic executor is an oracle. (Abstract read; full text not opened.)</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：arXiv · 发布日期：2026-12-04</div><div class="lang-block" data-lang="en">Source: arXiv · Published: 2026-12-04</div></div></article></div></section><section class="reader-section" id="community-signals"><h2 class="section-title lang-block" data-lang="zh">社区信号 (8)</h2><h2 class="section-title lang-block" data-lang="en">Community Signals (8)</h2><div class="section-items"><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://news.ycombinator.com/item?id=50805617" target="_blank" rel="noreferrer">《十年前我向 HN 求助》(Ten years ago I asked HN for help)（1,272 分，207 条评论）</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://news.ycombinator.com/item?id=50805617" target="_blank" rel="noreferrer">Ten years ago I asked HN for help (1,272 points, 207 comments)</a></h3><p class="summary lang-block" data-lang="zh">2016 年以失业应届生身份向 HN 求助的发帖人，十年后以首席工程师身份回来，还终于去看了 ADHD 与轻度抑郁。他认为 AI 是多招初级工程师的理由，而不是少招：新人用工具交付更快，但走偏也更快，导师的活就是把走偏的那部分拦下来。</p><p class="summary lang-block" data-lang="en">A poster who asked HN for help in 2016 as an unemployed new graduate returns ten years on as a staff engineer who finally sought treatment for ADHD and mild depression. He argues AI is a reason to hire more juniors, not fewer: juniors ship faster with the tools but also go wrong faster, and catching that is what mentoring now is.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Hacker News（1,272 分，207 条评论）</div><div class="lang-block" data-lang="en">Source: Hacker News (1,272 points, 207 comments)</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noreferrer">《谈 Donald Knuth 的讲座〈Claude 与计算机程序设计艺术〉》(On Donald Knuth&#x27;s lecture &quot;Claude and The Art of Computer Programming&quot;)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noreferrer">On Donald Knuth&#x27;s lecture &quot;Claude and The Art of Computer Programming&quot;</a></h3><p class="summary lang-block" data-lang="zh">AI 送来的勘误把 Knuth 淹没了——一封邮件 17 处错误、又一封 91 处、再一封 200 多处，冲着他每处错误 2.56 美元的赏金而来——他不得不在斯坦福圣诞讲座上宣布暂停赏金；他还说，智能体的工作已经难以和他带过最好的研究生区分。评论区争论这是编译器式的过渡，还是性质完全不同的变化。</p><p class="summary lang-block" data-lang="en">AI-swamped errata — emails with 17, then 91, then 200+ errors against Knuth&#x27;s $2.56-per-error bounty — forced him to suspend the bounty at his Stanford Christmas Lecture, where he also said an agent&#x27;s work had become hard to distinguish from his best graduate student&#x27;s. The thread split over whether this is a compiler-like transition or a categorically different one.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Hacker News（425 分，310 条评论）</div><div class="lang-block" data-lang="en">Source: Hacker News (425 points, 310 comments)</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://news.ycombinator.com/item?id=50808749" target="_blank" rel="noreferrer">《问 HN：我倦怠了》(Ask HN: I&#x27;m burned out)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://news.ycombinator.com/item?id=50808749" target="_blank" rel="noreferrer">Ask HN: I&#x27;m burned out</a></h3><p class="summary lang-block" data-lang="zh">对 AI 与智能体编程前所未有地兴奋，却也前所未有地倦怠：做东西变容易了，让人看见却比以往任何时候都难，因为所有人都被 AI 生成的内容淹没，于是工作显得没有意义。回复分几派：身份与错失恐惧、审代码审到麻木、失去自主权；最常出现的建议是「为自己而做」。</p><p class="summary lang-block" data-lang="en">More excited than ever about AI and agentic coding, yet more burned out than at any point in his career: building is easy, but getting attention is harder than ever amid saturated AI-generated output, so the work feels pointless. Replies split between identity and FOMO diagnoses, code-review fatigue, and loss of agency; &quot;build for yourself&quot; was the most repeated advice.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Hacker News（392 分，210 条评论）</div><div class="lang-block" data-lang="en">Source: Hacker News (392 points, 210 comments)</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance" target="_blank" rel="noreferrer">《欧盟正从后门偷运聊天管控式大规模监控》(The EU is sneaking Chat Control mass surveillance through the backdoor)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance" target="_blank" rel="noreferrer">The EU is sneaking Chat Control mass surveillance through the backdoor</a></h3><p class="summary lang-block" data-lang="zh">一份泄露的理事会—议会协议将把 2021 年临时的聊天管控扫描豁免变成永久制度，行政机构无需法院命令就能下达「检测令」，扫描某项服务的全部用户，客户端扫描也不排除。评论区在争论这种棘轮效应，以及扫描会不会下沉到操作系统与设备认证层。</p><p class="summary lang-block" data-lang="en">A leaked Council–Parliament deal would make the temporary 2021 Chat Control scanning exemption permanent, letting an administrative authority issue detection orders scanning all users of a service without a court order, with client-side scanning not excluded. Commenters debated the ratchet dynamic and whether scanning would move to the OS and device-attestation layer.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Hacker News（295 分，136 条评论）</div><div class="lang-block" data-lang="en">Source: Hacker News (295 points, 136 comments)</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://warthunder.com/en/news/10366-the-war-thunder-forum-closure-en" target="_blank" rel="noreferrer">以泄露机密出名的《战争雷霆》论坛要关了</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://warthunder.com/en/news/10366-the-war-thunder-forum-closure-en" target="_blank" rel="noreferrer">War Thunder forum, famous for leaking secrets, is shutting down</a></h3><p class="summary lang-block" data-lang="zh">官方论坛 12 月 28 日起只读，2 月 8 日后整体删除，改用 Discord——那个玩家们贴出坦克与战机保密文件来赢建模争论的地方，就此谢幕。评论区一片反对：论坛能被搜索、能贴链接，Discord 两样都不行。</p><p class="summary lang-block" data-lang="en">The official forum goes read-only December 28 and is deleted entirely after February 8, replaced by Discord — ending the venue where players posted classified tank and aircraft documents to win modelling arguments. The thread was hostile: forums are indexed and linkable, Discord is neither.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Hacker News（276 分，191 条评论）</div><div class="lang-block" data-lang="en">Source: Hacker News (276 points, 191 comments)</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/" target="_blank" rel="noreferrer">《R2 2027 年定价调整》(Updates to R2 pricing in 2027)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/" target="_blank" rel="noreferrer">Updates to R2 pricing in 2027</a></h3><p class="summary lang-block" data-lang="zh">Cloudflare 把 R2 标准存储从每 GB 每月 0.015 美元涨到 0.0185 美元——新订阅 1 月 1 日起、老订阅 3 月 15 日起——理由是硬件成本上涨，出站流量仍免费。评论区大多因为免费出站而耸耸肩，并指出 S3 上一次降价还是 2016 年 12 月。</p><p class="summary lang-block" data-lang="en">Cloudflare raises R2 Standard storage from $0.015 to $0.0185 per GB-month — new subscriptions from January 1, existing from March 15 — citing rising hardware costs, while egress stays free. Commenters mostly shrugged given free egress, and noted S3&#x27;s last price cut was in December 2016.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Hacker News（166 分，78 条评论）</div><div class="lang-block" data-lang="en">Source: Hacker News (166 points, 78 comments)</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://openrouter.ai/state-of-ai/2026" target="_blank" rel="noreferrer">《OpenRouter 的 2026 年 AI 现状报告》(State of AI 2026 by OpenRouter)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://openrouter.ai/state-of-ai/2026" target="_blank" rel="noreferrer">State of AI 2026 by OpenRouter</a></h3><p class="summary lang-block" data-lang="zh">在 3.13 千万亿 token 的总量里，智能体 API 密钥的占比从 2025 年 12 月的 19% 涨到 2026 年 11 月的 79%，开放权重模型占了 73%–78% 的 token，但闭源实验室仍拿走约四分之三的支出。质疑者认为样本不具代表性，因为多数闭源模型用量走的是直连或订阅。</p><p class="summary lang-block" data-lang="en">Across 3.13 quadrillion tokens, agentic API keys rose from 19% of tokens in December 2025 to 79% by November 2026, and open-weight models reached 73–78% of tokens while closed-weight labs still take about three-quarters of spend. Sceptics questioned representativeness, since most closed-model use goes direct or via subscriptions.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Hacker News（138 分，42 条评论）</div><div class="lang-block" data-lang="en">Source: Hacker News (138 points, 42 comments)</div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://kyle.cascade.family/posts/solving-the-1-billion-concurrent-connections-c1b-problem-on-my-laptop/" target="_blank" rel="noreferrer">《在一台笔记本上解决十亿并发连接问题》(Solving the 1B Concurrent Connections (C1B) Problem on My Laptop)</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://kyle.cascade.family/posts/solving-the-1-billion-concurrent-connections-c1b-problem-on-my-laptop/" target="_blank" rel="noreferrer">Solving the 1B concurrent connections problem on my laptop</a></h3><p class="summary lang-block" data-lang="zh">绕开内核、用 TUN 设备加极简 TCP 实现与 SYN cookie，把每个空闲客户端压到约 13.4 字节（内核约 4 KB），一台笔记本就给 1,018,540 名订阅者发出了县级警报。千兆链路仍让十亿人广播要花约 90 分钟；作者承认这还上不了生产环境。</p><p class="summary lang-block" data-lang="en">Bypassing the kernel with a TUN device, a minimal TCP reimplementation and SYN cookies packs each idle client into about 13.4 bytes instead of the kernel&#x27;s ~4 KB, serving a county alert to 1,018,540 subscribers from one laptop. A gigabit link still limits a billion-subscriber broadcast to about 90 minutes; the author admits it is not production-grade.</p><div class="source-date"><div class="lang-block" data-lang="zh">来源：Hacker News（70 分，8 条评论）</div><div class="lang-block" data-lang="en">Source: Hacker News (70 points, 8 comments)</div></div></article></div></section><section class="reader-section" id="github-trending"><h2 class="section-title lang-block" data-lang="zh">GitHub 热榜 (10)</h2><h2 class="section-title lang-block" data-lang="en">GitHub Trending (10)</h2><div class="section-items"><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noreferrer">ChromeDevTools/chrome-devtools-mcp</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noreferrer">ChromeDevTools/chrome-devtools-mcp</a></h3><p class="summary lang-block" data-lang="zh">给编程智能体用的 Chrome DevTools——把浏览器实例开放给 MCP 客户端，检查、调试、修改浏览器与 DevTools 里的数据。</p><p class="summary lang-block" data-lang="en">Chrome DevTools for coding agents — exposes the browser instance to MCP clients to inspect, debug and modify browser and DevTools data.</p><div class="github-meta"><div class="github-stats" data-lang="zh"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">62,206</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">今日新增 400 stars</span></span></div><div class="github-stats" data-lang="en"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">62,206</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">400 stars today</span></span></div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://github.com/helm/helm" target="_blank" rel="noreferrer">helm/helm</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://github.com/helm/helm" target="_blank" rel="noreferrer">helm/helm</a></h3><p class="summary lang-block" data-lang="zh">Kubernetes 包管理器——Chart 是预配置好的 Kubernetes 资源包，相当于 Kubernetes 的 apt/yum/homebrew。</p><p class="summary lang-block" data-lang="en">The Kubernetes package manager — Charts are packages of pre-configured Kubernetes resources, like apt/yum/homebrew for Kubernetes.</p><div class="github-meta"><div class="github-stats" data-lang="zh"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">30,713</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">今日新增 60 stars</span></span></div><div class="github-stats" data-lang="en"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">30,713</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">60 stars today</span></span></div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://github.com/RinDig/icm-architect" target="_blank" rel="noreferrer">RinDig/icm-architect</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://github.com/RinDig/icm-architect" target="_blank" rel="noreferrer">RinDig/icm-architect</a></h3><p class="summary lang-block" data-lang="zh">智能体技能：把任何流程、想法或问题设计成 ICM 工作区（以文件夹结构作为智能体架构），或把已有文件夹重构成这种结构。</p><p class="summary lang-block" data-lang="en">Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one.</p><div class="github-meta"><div class="github-stats" data-lang="zh"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">9,978</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">今日新增 1,704 stars</span></span></div><div class="github-stats" data-lang="en"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">9,978</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">1,704 stars today</span></span></div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://github.com/ruvnet/ruflo" target="_blank" rel="noreferrer">ruvnet/ruflo</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://github.com/ruvnet/ruflo" target="_blank" rel="noreferrer">ruvnet/ruflo</a></h3><p class="summary lang-block" data-lang="zh">老牌智能体框架：部署多智能体集群、协调自主工作流、构建对话式 AI 系统，带自适应记忆与 Claude Code / Codex 原生集成。</p><p class="summary lang-block" data-lang="en">The original agent harness: deploy multi-player swarms, coordinate autonomous workflows and build conversational AI systems, with adaptive memory and native Claude Code / Codex integration.</p><div class="github-meta"><div class="github-stats" data-lang="zh"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">83,370</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">今日新增 222 stars</span></span></div><div class="github-stats" data-lang="en"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">83,370</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">222 stars today</span></span></div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://github.com/prettier/prettier" target="_blank" rel="noreferrer">prettier/prettier</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://github.com/prettier/prettier" target="_blank" rel="noreferrer">prettier/prettier</a></h3><p class="summary lang-block" data-lang="zh">Prettier 是有主见的代码格式化工具，覆盖 JavaScript、TypeScript、CSS、HTML、Vue、Angular、GraphQL、Markdown、YAML 等。</p><p class="summary lang-block" data-lang="en">Prettier is an opinionated code formatter for JavaScript, TypeScript, CSS, HTML, Vue, Angular, GraphQL, Markdown, YAML and more.</p><div class="github-meta"><div class="github-stats" data-lang="zh"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">52,647</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">今日新增 17 stars</span></span></div><div class="github-stats" data-lang="en"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">52,647</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">17 stars today</span></span></div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://github.com/fluxcd/flux2" target="_blank" rel="noreferrer">fluxcd/flux2</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://github.com/fluxcd/flux2" target="_blank" rel="noreferrer">fluxcd/flux2</a></h3><p class="summary lang-block" data-lang="zh">面向 Kubernetes 的开放、可扩展持续交付方案，由 GitOps Toolkit 驱动——让集群与配置源保持同步并自动更新。</p><p class="summary lang-block" data-lang="en">Open and extensible continuous delivery for Kubernetes, powered by GitOps Toolkit — keeps clusters in sync with configuration sources and automates updates.</p><div class="github-meta"><div class="github-stats" data-lang="zh"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">8,677</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">今日新增 58 stars</span></span></div><div class="github-stats" data-lang="en"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">8,677</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">58 stars today</span></span></div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noreferrer">rohitg00/ai-engineering-from-scratch</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noreferrer">rohitg00/ai-engineering-from-scratch</a></h3><p class="summary lang-block" data-lang="zh">从零学 AI 工程：亲手实现模型内部机制、检索流水线与智能体运行时，再做出来给别人用。</p><p class="summary lang-block" data-lang="en">Learn AI engineering by building it: implement model internals, retrieval pipelines and agent runtimes, then ship it for others.</p><div class="github-meta"><div class="github-stats" data-lang="zh"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">82,357</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">今日新增 219 stars</span></span></div><div class="github-stats" data-lang="en"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">82,357</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">219 stars today</span></span></div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://github.com/thesysdev/openui" target="_blank" rel="noreferrer">thesysdev/openui</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://github.com/thesysdev/openui" target="_blank" rel="noreferrer">thesysdev/openui</a></h3><p class="summary lang-block" data-lang="zh">生成式 UI 的开放标准——全栈、与框架无关，围绕一门紧凑、流式优先的语言构建。</p><p class="summary lang-block" data-lang="en">The Open Standard for Generative UI — a full-stack, framework-agnostic framework built around a compact, streaming-first language.</p><div class="github-meta"><div class="github-stats" data-lang="zh"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">21,487</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">今日新增 1,182 stars</span></span></div><div class="github-stats" data-lang="en"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">21,487</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">1,182 stars today</span></span></div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://github.com/elastic/elasticsearch" target="_blank" rel="noreferrer">elastic/elasticsearch</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://github.com/elastic/elasticsearch" target="_blank" rel="noreferrer">elastic/elasticsearch</a></h3><p class="summary lang-block" data-lang="zh">免费开源的分布式 RESTful 搜索引擎——搜索、分析、可扩展数据存储与向量数据库合而为一。</p><p class="summary lang-block" data-lang="en">Free and open-source distributed RESTful search engine — search, analytics, scalable data store and vector database in one.</p><div class="github-meta"><div class="github-stats" data-lang="zh"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">79,080</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">今日新增 71 stars</span></span></div><div class="github-stats" data-lang="en"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">79,080</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">71 stars today</span></span></div></div></article><article class="reader-item" data-has-zh="true" data-has-en="true"><h3 class="item-title lang-block" data-lang="zh"><a class="title-link" href="https://github.com/nodejs/node" target="_blank" rel="noreferrer">nodejs/node</a></h3><h3 class="item-title lang-block" data-lang="en"><a class="title-link" href="https://github.com/nodejs/node" target="_blank" rel="noreferrer">nodejs/node</a></h3><p class="summary lang-block" data-lang="zh">Node.js JavaScript 运行时——开源、跨平台。</p><p class="summary lang-block" data-lang="en">Node.js JavaScript runtime — open-source, cross-platform.</p><div class="github-meta"><div class="github-stats" data-lang="zh"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">123,734</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">今日新增 79 stars</span></span></div><div class="github-stats" data-lang="en"><span class="github-stat"><span class="github-stat-icon">★</span><span class="github-stat-text">123,734</span></span><span class="github-stat"><span class="github-stat-icon">🔥</span><span class="github-stat-text">79 stars today</span></span></div></div></article></div></section>
+  </main>
+  <script>
+    (() => {
+      const root = document.querySelector('.page');
+      const buttons = Array.from(document.querySelectorAll('.lang-toggle'));
+      if (window.self !== window.top) {
+        root?.classList.add('is-embedded');
+      }
+      const setLanguage = (lang) => {
+        const nextLang = lang === 'en' ? 'en' : 'zh';
+        root?.setAttribute('data-language', nextLang);
+        buttons.forEach((button) => {
+          button.classList.toggle('is-active', button.getAttribute('data-target-lang') === nextLang);
+        });
+        try {
+          window.localStorage.setItem('wsd-lang', nextLang);
+        } catch (_error) {
+        }
+      };
+      const savedLang = (() => {
+        try {
+          return window.localStorage.getItem('wsd-lang');
+        } catch (_error) {
+          return null;
+        }
+      })();
+      setLanguage(savedLang || 'zh');
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => setLanguage(button.getAttribute('data-target-lang') || 'zh'));
+      });
+      window.addEventListener('message', (event) => {
+        if (!event.data || event.data.type !== 'wsd-set-language') {
+          return;
+        }
+        setLanguage(event.data.language);
+      });
+      const skillButton = document.querySelector('[data-skill-install]');
+      const skillCommand = 'create or update a skill from https://womenstack.github.io/women-stack-daily-site/skill-install.json';
+      skillButton?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(skillCommand);
+        } catch (_error) {
+          const area = document.createElement('textarea');
+          area.value = skillCommand;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          area.remove();
+        }
+        const label = skillButton.querySelector('.skill-label');
+        if (label) {
+          const done = root?.getAttribute('data-language') === 'en' ? 'Copied!' : '已复制！';
+          const old = label.textContent;
+          label.textContent = done;
+          setTimeout(() => { label.textContent = old; }, 2000);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
